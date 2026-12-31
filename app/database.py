@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 load_dotenv()
 
 default_db = "sqlite:////tmp/expense_tracker.db" if os.getenv("VERCEL") else "sqlite:///./expense_tracker.db"
-DATABASE_URL = os.getenv("DATABASE_URL", default_db)
+DATABASE_URL = (os.getenv("DATABASE_URL") or "").strip() or default_db
 
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
